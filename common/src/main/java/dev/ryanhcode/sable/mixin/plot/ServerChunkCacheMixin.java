@@ -170,4 +170,19 @@ public class ServerChunkCacheMixin {
             ci.cancel();
         }
     }
+    @Inject(method = "removeRegionTicket", at = @At("HEAD"), cancellable = true)
+    private <T> void removeRegionTicket(final TicketType<T> type, final ChunkPos pos, final int distance, final T value, final CallbackInfo ci) {
+        final SubLevelContainer container = this.sable$getPlotContainer();
+        if (container.inBounds(pos)) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "updateChunkForced", at = @At("HEAD"), cancellable = true)
+    private void updateChunkForced(final ChunkPos pos, final boolean add, final CallbackInfo ci) {
+        final SubLevelContainer container = this.sable$getPlotContainer();
+        if (container.inBounds(pos)) {
+            ci.cancel();
+        }
+    }
 }
